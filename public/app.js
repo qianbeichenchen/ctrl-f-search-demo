@@ -1,6 +1,7 @@
 const S = GC.Spread.Sheets;
-const spread = new S.Workbook(document.getElementById('ss'), { sheetCount: 1 });
-const sheet = spread.getActiveSheet();
+const designer = new S.Designer.Designer(document.getElementById('designer'));
+const spread = designer.getWorkbook();
+let sheet = spread.getActiveSheet();
 window.spread = spread;
 
 // 仅生成公开的模拟数据，不配置或嵌入许可证密钥。
@@ -193,7 +194,7 @@ function openSearch() {
   const wasHidden = bar.hidden;
   bar.hidden = false;
   openButton.setAttribute('aria-expanded', 'true');
-  spread.refresh();
+  designer.refresh();
   query.focus();
   query.select();
   if (wasHidden) startSearch();
@@ -208,7 +209,7 @@ function closeSearch() {
   dirty = true;
   bar.hidden = true;
   openButton.setAttribute('aria-expanded', 'false');
-  spread.refresh();
+  designer.refresh();
   spread.focus();
 }
 
@@ -222,7 +223,8 @@ query.addEventListener('input', () => { if (!composing) scheduleSearch(); });
 
 // 捕获阶段处理，避免表格编辑器或浏览器先处理同一快捷键。
 function handleKeyDown(event) {
-  if (!demo.contains(event.target)) return;
+  // 删除工作表等操作后焦点可能回到 body；此时仍由页面的查找入口接管。
+  if (!demo.contains(event.target) && event.target !== document.body) return;
   const inSearchBar = bar.contains(event.target);
   if (inSearchBar) event.stopImmediatePropagation();
   if (event.isComposing || composing) return;
@@ -241,9 +243,21 @@ function handleKeyDown(event) {
   }
 }
 
-sheet.bind(S.Events.CellChanged, (_sender, args) => {
-  if (args.sheetArea === S.SheetArea.viewport && ['value', 'formula', 'formatter'].includes(args.propertyName)
+spread.bind(S.Events.CellChanged, (_sender, args) => {
+  if (args.sheet === sheet && args.sheetArea === S.SheetArea.viewport && ['value', 'formula', 'formatter'].includes(args.propertyName)
     && !bar.hidden && query.value) scheduleSearch(false);
 });
-sheet.bind(S.Events.RangeChanged, () => { if (!bar.hidden && query.value) scheduleSearch(false); });
+spread.bind(S.Events.RangeChanged, (_sender, args) => {
+  if (args.sheet === sheet && !bar.hidden && query.value) scheduleSearch(false);
+});
+spread.bind(S.Events.ActiveSheetChanged, () => {
+  clearTimeout(timer);
+  generation++;
+  removeHighlights();
+  sheet = spread.getActiveSheet();
+  matches = [];
+  current = -1;
+  dirty = true;
+  if (!bar.hidden) startSearch(false);
+});
 spread.focus();

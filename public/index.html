@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SpreadJS 搜索高亮</title>
+  <title>SpreadJS Designer 搜索高亮</title>
   <link rel="stylesheet" href="/node_modules/@grapecity-software/spread-sheets/styles/gc.spread.sheets.excel2013white.css">
+  <link rel="stylesheet" href="/node_modules/@grapecity-software/spread-sheets-designer/styles/gc.spread.sheets.designer.light.min.css">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <main id="demo">
     <header>
-      <strong>SpreadJS 搜索高亮</strong>
+      <strong>SpreadJS Designer 搜索高亮</strong>
       <button id="open-search" type="button" aria-expanded="false" aria-controls="search-bar">查找 <kbd>Ctrl+F</kbd></button>
     </header>
     <section id="search-bar" role="search" aria-label="搜索当前工作表" hidden>
@@ -21,7 +22,7 @@
       <button id="next" type="button" title="Enter" disabled>下一个</button>
       <button id="close-search" type="button" title="Esc">关闭</button>
     </section>
-    <div id="ss" aria-label="示例数据表格"></div>
+    <div id="designer" aria-label="示例表格设计器"></div>
   </main>
   <script>
     // 先于 SpreadJS 脚本注册 window 捕获监听，保证搜索框拥有按键处理优先权。
@@ -33,6 +34,18 @@
     }, true);
   </script>
   <script src="/node_modules/@grapecity-software/spread-sheets/dist/gc.spread.sheets.all.min.js"></script>
+  <script src="/node_modules/@grapecity-software/spread-sheets-shapes/dist/gc.spread.sheets.shapes.min.js"></script>
+  <script src="/node_modules/@grapecity-software/spread-sheets-charts/dist/gc.spread.sheets.charts.min.js"></script>
+  <script src="/node_modules/@grapecity-software/spread-sheets-print/dist/gc.spread.sheets.print.min.js"></script>
+  <script src="/node_modules/@grapecity-software/spread-sheets-pdf/dist/gc.spread.sheets.pdf.min.js"></script>
+  <script src="/node_modules/@grapecity-software/spread-sheets-barcode/dist/gc.spread.sheets.barcode.min.js"></script>
+  <script src="/node_modules/@grapecity-software/spread-sheets-slicers/dist/gc.spread.sheets.slicers.min.js"></script>
+  <script src="/node_modules/@grapecity-software/spread-sheets-formula-panel/dist/gc.spread.sheets.formulapanel.min.js"></script>
+  <script src="/node_modules/@grapecity-software/spread-sheets-tablesheet/dist/gc.spread.sheets.tablesheet.min.js"></script>
+  <script src="/node_modules/@grapecity-software/spread-sheets-languagepackages/dist/gc.spread.calcengine.languagepackages.min.js"></script>
+  <script src="/node_modules/@grapecity-software/spread-sheets-io/dist/gc.spread.sheets.io.min.js"></script>
+  <script src="/node_modules/@grapecity-software/spread-sheets-designer-resources-cn/dist/gc.spread.sheets.designer.resource.cn.min.js"></script>
+  <script src="/node_modules/@grapecity-software/spread-sheets-designer/dist/gc.spread.sheets.designer.all.min.js"></script>
   <script src="/app.js"></script>
 </body>
 </html>
