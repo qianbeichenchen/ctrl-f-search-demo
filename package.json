@@ -1,0 +1,13 @@
+{
+  "name": "ctrl-f-search-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SpreadJS Ctrl+F 搜索、整格高亮与结果导航",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "@grapecity-software/spread-sheets": "19.2.3"
+  }
+}
